@@ -15,6 +15,7 @@ import crypto from 'node:crypto';
 import {writeFile,unlink} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const exec=promisify(execFile), app=express(), root=path.dirname(fileURLToPath(import.meta.url));
+app.set('trust proxy',1);
 const maxMb=Math.min(Number(process.env.MAX_FILE_MB||50),50);
 app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'}}));app.use(cors({origin:process.env.ALLOWED_ORIGIN||true}));app.use(express.static(path.join(root,'../public')));
 app.use('/api/',rateLimit({windowMs:3600000,limit:Number(process.env.RATE_LIMIT_PER_HOUR||20),standardHeaders:'draft-7',legacyHeaders:false}));
